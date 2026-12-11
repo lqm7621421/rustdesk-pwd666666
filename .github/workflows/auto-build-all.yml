@@ -209,6 +209,12 @@ jobs:
         with:
           version: ${{ env.LLVM_VERSION }}
 
+      # GitHub windows runners no longer ship `unzip`, which subosito/flutter-action's
+      # setup.sh needs to extract the Flutter SDK. Install it first so the SDK (and
+      # hence `flutter`) is available for the later "Replace engine" step.
+      - name: Install unzip for flutter-action
+        run: choco install unzip -y --no-progress
+
       - name: Install flutter
         id: flutter
         # arm64 builds with FLUTTER_WINDOWS_ARM_VERSION (>=3.44); x64 stays on FLUTTER_VERSION.
